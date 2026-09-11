@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developers.cloudflare.com/workers/wrangler/config-schema.json",
+  "name": "nitto1320-android-agents",
+  "main": "agents/team.js",
+  "compatibility_date": "2026-09-11",
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "AGENT_TEAM",
+        "class_name": "AgentTeam"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["AgentTeam"]
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "*/5 * * * *"
+    ]
+  }
+}
